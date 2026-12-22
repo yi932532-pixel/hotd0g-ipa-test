@@ -1,0 +1,10 @@
+name: probe-mac
+on: [workflow_dispatch]
+jobs:
+  p:
+    strategy:
+      matrix:
+        os: [macos-13, macos-14, macos-15, macos-26]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: sw_vers
